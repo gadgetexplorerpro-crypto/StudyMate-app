@@ -1,0 +1,6 @@
+{
+  "name": "StudyMate",
+  "description": "All-in-one offline student planner, timetable, notes, flashcards, quizzes, attendance, grades, habits, and focus organizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

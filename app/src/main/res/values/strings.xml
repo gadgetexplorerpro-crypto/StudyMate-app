@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">StudyMate</string>
+    <string name="app_tagline">Plan Better. Study Smarter. Achieve More.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_planner">Planner</string>
+    <string name="nav_study">Study</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_profile">Profile</string>
+    <string name="action_add">Add</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_skip">Skip for now</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_get_started">Get Started</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_profile_avatar">Student profile avatar</string>
+    <string name="cd_onboarding_hero">Study desk illustration</string>
+    <string name="pro_title">StudyMate Pro</string>
+    <string name="pro_subtitle">Unlock unlimited academic organization, advanced reports, and premium themes.</string>
+</resources>
