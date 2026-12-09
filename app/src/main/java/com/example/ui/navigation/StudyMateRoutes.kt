@@ -8,8 +8,13 @@ object Routes {
     const val PROGRESS = "progress"
     const val PROFILE = "profile"
 
-    // Onboarding
+    // Onboarding & Login
+    const val LOGIN = "login"
     const val ONBOARDING = "onboarding"
+    const val PRIVACY_POLICY = "privacy_policy"
+    const val TERMS_AND_CONDITIONS = "terms_and_conditions"
+    const val DELETE_ACCOUNT_POLICY = "delete_account_policy"
+    const val DELETE_DATA_POLICY = "delete_data_policy"
 
     // Dedicated Full Feature Screens
     const val SUBJECTS = "subjects"

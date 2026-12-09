@@ -618,13 +618,68 @@ class StudyMateViewModel(private val container: AppContainer) : ViewModel() {
 
     fun clearAppCache(): Long = backupManager.clearCache()
 
+    fun onGoogleAuthSuccess(displayName: String, email: String, photoUrl: String?) = viewModelScope.launch {
+        prefsRepo.setAuthSession(
+            provider = "GOOGLE",
+            email = email,
+            displayName = displayName,
+            photoUrl = photoUrl
+        )
+        val current = repo.getProfileOnce() ?: StudentProfile(id = 1)
+        repo.saveProfile(
+            current.copy(
+                name = displayName.ifBlank { current.name.ifBlank { email.substringBefore("@") } },
+                avatarUri = current.avatarUri?.takeIf { it.isNotBlank() } ?: photoUrl
+            )
+        )
+        emitInfo("Signed in with Google as ${displayName.ifBlank { email }}")
+    }
+
+    fun onLocalProfileSignIn(name: String, schoolName: String) = viewModelScope.launch {
+        val cleanName = name.trim().ifBlank { "Student" }
+        prefsRepo.setAuthSession(
+            provider = "LOCAL",
+            email = "",
+            displayName = cleanName,
+            photoUrl = null
+        )
+        val current = repo.getProfileOnce() ?: StudentProfile(id = 1)
+        repo.saveProfile(
+            current.copy(
+                name = cleanName,
+                schoolName = schoolName.trim().ifBlank { current.schoolName }
+            )
+        )
+        emitInfo("Signed in to StudyMate as $cleanName")
+    }
+
+    fun signOutAccount() = viewModelScope.launch {
+        prefsRepo.clearAuthSession()
+        emitInfo("Signed out of StudyMate.")
+    }
+
+    fun deleteStudentAccountOnly() = viewModelScope.launch {
+        repo.resetStudentProfileOnly()
+        prefsRepo.clearAuthSession()
+        emitInfo("Student Account & Profile details deleted from this device.")
+    }
+
+    fun clearAcademicDataOnly() = viewModelScope.launch {
+        reminderScheduler.cancelAll()
+        backupManager.deleteAllLocalDocumentFiles()
+        backupManager.clearCache()
+        repo.clearAcademicDataKeepProfile()
+        prefsRepo.clearNoteDraft()
+        emitInfo("All academic records deleted while keeping your Student Profile.")
+    }
+
     fun deleteAllPersonalData() = viewModelScope.launch {
         reminderScheduler.cancelAll()
         backupManager.deleteAllLocalDocumentFiles()
         backupManager.clearCache()
         repo.clearAllUserData()
         prefsRepo.resetAllPreferences()
-        emitInfo("All personal data deleted from this device.")
+        emitInfo("All personal data and account profile deleted from this device.")
     }
 
     class Factory(private val container: AppContainer) : ViewModelProvider.Factory {

@@ -146,6 +146,22 @@ class StudyMateRepository(private val db: StudyMateDatabase) {
         }
     }
 
+    suspend fun resetStudentProfileOnly() {
+        db.withTransaction {
+            profileSubjectDao.upsertProfile(StudentProfile(id = 1, onboardingCompleted = true))
+        }
+    }
+
+    suspend fun clearAcademicDataKeepProfile() {
+        db.withTransaction {
+            val savedProfile = profileSubjectDao.getProfileOnce()
+            db.clearAllTables()
+            if (savedProfile != null) {
+                profileSubjectDao.upsertProfile(savedProfile)
+            }
+        }
+    }
+
     suspend fun getFullDatabaseSnapshot(): DatabaseSnapshot = DatabaseSnapshot(
         profile = profileSubjectDao.getProfileOnce(),
         subjects = profileSubjectDao.getAllSubjectsOnce(),

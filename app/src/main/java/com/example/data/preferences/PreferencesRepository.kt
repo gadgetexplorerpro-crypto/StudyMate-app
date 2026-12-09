@@ -32,7 +32,12 @@ data class UserPreferences(
     val attendanceTargetPercent: Double = 75.0,
     val gradingSystem: String = "Percentage",
     val weekStartDay: Int = 1,
-    val focusModeEnabled: Boolean = false
+    val focusModeEnabled: Boolean = false,
+    val isAuthenticated: Boolean = false,
+    val authProvider: String = "",
+    val authEmail: String = "",
+    val authDisplayName: String = "",
+    val authPhotoUrl: String = ""
 )
 
 data class NoteDraft(
@@ -93,6 +98,13 @@ class PreferencesRepository(private val context: Context) {
         val TIMER_STARTED_MILLIS = longPreferencesKey("timer_started_millis")
         val TIMER_SUBJECT_ID = longPreferencesKey("timer_subject_id")
         val TIMER_POMODORO_COUNT = intPreferencesKey("timer_pomodoro_count")
+
+        // Auth session state
+        val IS_AUTHENTICATED = booleanPreferencesKey("is_authenticated")
+        val AUTH_PROVIDER = stringPreferencesKey("auth_provider")
+        val AUTH_EMAIL = stringPreferencesKey("auth_email")
+        val AUTH_DISPLAY_NAME = stringPreferencesKey("auth_display_name")
+        val AUTH_PHOTO_URL = stringPreferencesKey("auth_photo_url")
     }
 
     val preferencesFlow: Flow<UserPreferences> = context.studyMateDataStore.data.map { p ->
@@ -110,7 +122,12 @@ class PreferencesRepository(private val context: Context) {
             attendanceTargetPercent = p[Keys.ATTENDANCE_TARGET] ?: 75.0,
             gradingSystem = p[Keys.GRADING_SYSTEM] ?: "Percentage",
             weekStartDay = p[Keys.WEEK_START_DAY] ?: 1,
-            focusModeEnabled = p[Keys.FOCUS_MODE] ?: false
+            focusModeEnabled = p[Keys.FOCUS_MODE] ?: false,
+            isAuthenticated = p[Keys.IS_AUTHENTICATED] ?: false,
+            authProvider = p[Keys.AUTH_PROVIDER] ?: "",
+            authEmail = p[Keys.AUTH_EMAIL] ?: "",
+            authDisplayName = p[Keys.AUTH_DISPLAY_NAME] ?: "",
+            authPhotoUrl = p[Keys.AUTH_PHOTO_URL] ?: ""
         )
     }
 
@@ -221,6 +238,35 @@ class PreferencesRepository(private val context: Context) {
             it[Keys.TIMER_STARTED_MILLIS] = state.startedAtMillis
             it[Keys.TIMER_SUBJECT_ID] = state.subjectId ?: -1L
             it[Keys.TIMER_POMODORO_COUNT] = state.completedPomodoros
+        }
+    }
+
+    suspend fun setAuthSession(
+        provider: String,
+        email: String,
+        displayName: String,
+        photoUrl: String?
+    ) {
+        context.studyMateDataStore.edit {
+            it[Keys.IS_AUTHENTICATED] = true
+            it[Keys.AUTH_PROVIDER] = provider
+            it[Keys.AUTH_EMAIL] = email
+            it[Keys.AUTH_DISPLAY_NAME] = displayName
+            if (!photoUrl.isNullOrBlank()) {
+                it[Keys.AUTH_PHOTO_URL] = photoUrl
+            } else {
+                it.remove(Keys.AUTH_PHOTO_URL)
+            }
+        }
+    }
+
+    suspend fun clearAuthSession() {
+        context.studyMateDataStore.edit {
+            it[Keys.IS_AUTHENTICATED] = false
+            it.remove(Keys.AUTH_PROVIDER)
+            it.remove(Keys.AUTH_EMAIL)
+            it.remove(Keys.AUTH_DISPLAY_NAME)
+            it.remove(Keys.AUTH_PHOTO_URL)
         }
     }
 

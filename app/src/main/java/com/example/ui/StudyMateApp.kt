@@ -52,9 +52,11 @@ fun StudyMateApp(
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
     val profile by viewModel.profile.collectAsStateWithLifecycle()
+    val prefs by viewModel.preferences.collectAsStateWithLifecycle()
 
     var profileChecked by remember { mutableStateOf(false) }
     var showOnboarding by remember { mutableStateOf(false) }
+    var preAuthPage by remember { mutableStateOf("LOGIN") } // LOGIN, PRIVACY, TERMS, DELETE_ACCOUNT, DELETE_DATA
     var showQuickAddSheet by remember { mutableStateOf(false) }
     var proPromptFeature by remember { mutableStateOf<String?>(null) }
 
@@ -79,6 +81,29 @@ fun StudyMateApp(
     if (!profileChecked) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
+        }
+        return
+    }
+
+    if (!prefs.isAuthenticated) {
+        when (preAuthPage) {
+            "PRIVACY" -> PrivacyPolicyScreen(onBack = { preAuthPage = "LOGIN" })
+            "TERMS" -> TermsAndConditionsScreen(onBack = { preAuthPage = "LOGIN" })
+            "DELETE_ACCOUNT" -> DeleteAccountPolicyScreen(viewModel = viewModel, onBack = { preAuthPage = "LOGIN" })
+            "DELETE_DATA" -> DeleteDataPolicyScreen(viewModel = viewModel, onBack = { preAuthPage = "LOGIN" })
+            else -> LoginScreen(
+                viewModel = viewModel,
+                initialStudentName = profile?.name.orEmpty(),
+                initialSchoolName = profile?.schoolName.orEmpty(),
+                onLoginSuccess = {
+                    val loaded = profile
+                    showOnboarding = loaded == null || !loaded.onboardingCompleted
+                },
+                onOpenPrivacyPolicy = { preAuthPage = "PRIVACY" },
+                onOpenTermsAndConditions = { preAuthPage = "TERMS" },
+                onOpenDeleteAccountPolicy = { preAuthPage = "DELETE_ACCOUNT" },
+                onOpenDeleteDataPolicy = { preAuthPage = "DELETE_DATA" }
+            )
         }
         return
     }
@@ -401,6 +426,18 @@ fun StudyMateApp(
                                 onBack = { navController.popBackStack() },
                                 onNavigate = navigateTo
                             )
+                        }
+                        composable(Routes.PRIVACY_POLICY) {
+                            PrivacyPolicyScreen(onBack = { navController.popBackStack() })
+                        }
+                        composable(Routes.TERMS_AND_CONDITIONS) {
+                            TermsAndConditionsScreen(onBack = { navController.popBackStack() })
+                        }
+                        composable(Routes.DELETE_ACCOUNT_POLICY) {
+                            DeleteAccountPolicyScreen(viewModel = viewModel, onBack = { navController.popBackStack() })
+                        }
+                        composable(Routes.DELETE_DATA_POLICY) {
+                            DeleteDataPolicyScreen(viewModel = viewModel, onBack = { navController.popBackStack() })
                         }
                     }
                 }

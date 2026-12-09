@@ -44,7 +44,10 @@ fun ProfileScreen(
     viewModel: StudyMateViewModel,
     onNavigate: (String) -> Unit
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val profile by viewModel.profile.collectAsStateWithLifecycle()
+    val prefs by viewModel.preferences.collectAsStateWithLifecycle()
     val billing by viewModel.billingState.collectAsStateWithLifecycle()
     val subjects by viewModel.subjects.collectAsStateWithLifecycle()
     val notes by viewModel.notes.collectAsStateWithLifecycle()
@@ -114,6 +117,13 @@ fun ProfileScreen(
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StatusPill(
+                        if (prefs.authProvider == "GOOGLE") "Google Auth: ${prefs.authEmail.ifBlank { "Connected" }}"
+                        else "Offline Student Account"
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     StatusPill("${subjects.count { !it.isArchived }} Subjects")
                     StatusPill("${notes.count { !it.isArchived }} Notes")
                     StatusPill("${sessions.count { it.wasCompleted }} Sessions")
@@ -161,6 +171,16 @@ fun ProfileScreen(
                 ProfileRowItem("Backup, Restore & Export", "JSON backup, CSV & PDF reports", Icons.Outlined.Backup) { onNavigate(Routes.BACKUP_EXPORT) }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 ProfileRowItem("Settings & Personalization", "Themes, timer, grading, storage & privacy", Icons.Outlined.Settings) { onNavigate(Routes.SETTINGS) }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                ProfileRowItem("Privacy Policy", "100% offline local storage & data protection policy", Icons.Outlined.PrivacyTip) { onNavigate(Routes.PRIVACY_POLICY) }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                ProfileRowItem("Terms & Conditions", "Usage license, local backups & subscription terms", Icons.Outlined.Gavel) { onNavigate(Routes.TERMS_AND_CONDITIONS) }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                ProfileRowItem("Sign Out / Switch Account", "Return to StudyMate Login Page", Icons.Outlined.Logout) {
+                    signOutWithCredentialManager(context, scope) {
+                        viewModel.signOutAccount()
+                    }
+                }
             }
         }
     }
@@ -549,6 +569,8 @@ fun SettingsScreen(
     val billing by viewModel.billingState.collectAsStateWithLifecycle()
 
     var storageUsage by remember { mutableStateOf(viewModel.backupManager.calculateStorageUsageBytes()) }
+    var showDeleteAccountDialog by remember { mutableStateOf(false) }
+    var showClearAcademicOnlyDialog by remember { mutableStateOf(false) }
     var showDeleteAllDialog by remember { mutableStateOf(false) }
     var legalDialogTitle by remember { mutableStateOf<String?>(null) }
     var legalDialogBody by remember { mutableStateOf("") }
@@ -686,10 +708,10 @@ fun SettingsScreen(
                 }
             }
 
-            // Storage, Backup & Data Control
+            // Storage, Account & Data Deletion Controls
             item {
                 StudyCard {
-                    Text("Storage & Privacy", style = MaterialTheme.typography.titleMedium)
+                    Text("Storage, Account & Data Deletion", style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.height(6.dp))
                     val docsKb = storageUsage.first / 1024L
                     val cacheKb = storageUsage.second / 1024L
@@ -710,10 +732,20 @@ fun SettingsScreen(
                     }
                     Spacer(Modifier.height(10.dp))
                     OutlinedButton(
+                        onClick = { showDeleteAccountDialog = true },
+                        modifier = Modifier.fillMaxWidth().testTag("delete_student_account_button")
+                    ) { Text("Delete Student Account & Profile") }
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(
+                        onClick = { showClearAcademicOnlyDialog = true },
+                        modifier = Modifier.fillMaxWidth().testTag("clear_academic_data_button")
+                    ) { Text("Clear Academic Data Only (Keep Profile)") }
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(
                         onClick = { showDeleteAllDialog = true },
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                        modifier = Modifier.fillMaxWidth()
-                    ) { Text("Delete All Personal Data") }
+                        modifier = Modifier.fillMaxWidth().testTag("delete_all_personal_data_button")
+                    ) { Text("Delete All Personal Data & Account") }
                 }
             }
 
@@ -724,19 +756,25 @@ fun SettingsScreen(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     ProfileRowItem("Restore Purchases", "Verify existing Google Play purchases", Icons.Outlined.Restore) { viewModel.billingManager.restorePurchases(userInitiated = true) }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    ProfileRowItem("Privacy Policy", "100% offline local storage & data protection policy", Icons.Outlined.PrivacyTip) {
+                        onNavigate(Routes.PRIVACY_POLICY)
+                    }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    ProfileRowItem("Terms & Conditions", "Usage license, local backups & subscription terms", Icons.Outlined.Gavel) {
+                        onNavigate(Routes.TERMS_AND_CONDITIONS)
+                    }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    ProfileRowItem("Delete Account Policy", "How to delete your Student Profile & Account", Icons.Outlined.PersonRemove) {
+                        onNavigate(Routes.DELETE_ACCOUNT_POLICY)
+                    }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    ProfileRowItem("Delete Personal Data Policy", "Selective or complete academic data deletion", Icons.Outlined.DeleteSweep) {
+                        onNavigate(Routes.DELETE_DATA_POLICY)
+                    }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     ProfileRowItem("Help & Support", "Offline usage guide & troubleshooting", Icons.Outlined.HelpOutline) {
                         legalDialogTitle = "Help & Support"
-                        legalDialogBody = "StudyMate stores all academic records locally on your device using encrypted Android app storage. Use Backup & Export to save a JSON backup file before switching devices. For subscription billing questions, manage your plan via Google Play."
-                    }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    ProfileRowItem("Privacy Policy", "Local-first data privacy commitment", Icons.Outlined.PrivacyTip) {
-                        legalDialogTitle = "Privacy Policy"
-                        legalDialogBody = "StudyMate is offline-first by design. Your subjects, notes, grades, attendance, exams, flashcards, quizzes, habits, and imported documents remain strictly on your device. StudyMate does not collect, sell, or transmit your personal academic records to external servers."
-                    }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    ProfileRowItem("Terms & Conditions", "Usage and subscription terms", Icons.Outlined.Gavel) {
-                        legalDialogTitle = "Terms & Conditions"
-                        legalDialogBody = "StudyMate is provided as a personal academic planning tool. Subscriptions for StudyMate Pro are billed and managed directly through Google Play and may be cancelled anytime in Google Play subscription settings."
+                        legalDialogBody = "StudyMate stores all academic records locally on your device using private Android app storage. Use Backup & Export to save a JSON backup file before switching devices. For subscription billing questions, manage your plan via Google Play or contact gadgetexplorerpro@gmail.com."
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     Row(
@@ -752,14 +790,44 @@ fun SettingsScreen(
         }
     }
 
+    if (showDeleteAccountDialog) {
+        ConfirmDialog(
+            title = "Delete Student Account & Profile?",
+            message = "This permanently removes your Student Profile details (name, photo, school/university, semester, and study goals) from this device while keeping your academic subjects and notes. To wipe academic data too, use 'Delete All Personal Data & Account'.",
+            confirmLabel = "Delete Account Profile",
+            isDestructive = true,
+            onConfirm = {
+                viewModel.deleteStudentAccountOnly()
+                showDeleteAccountDialog = false
+            },
+            onDismiss = { showDeleteAccountDialog = false }
+        )
+    }
+
+    if (showClearAcademicOnlyDialog) {
+        ConfirmDialog(
+            title = "Clear Academic Data Only?",
+            message = "This permanently deletes all subjects, timetables, notes, homework, exams, flashcards, quizzes, attendance, grades, habits, and imported documents while keeping your Student Profile.",
+            confirmLabel = "Clear Academic Data",
+            isDestructive = true,
+            onConfirm = {
+                viewModel.clearAcademicDataOnly()
+                storageUsage = viewModel.backupManager.calculateStorageUsageBytes()
+                showClearAcademicOnlyDialog = false
+            },
+            onDismiss = { showClearAcademicOnlyDialog = false }
+        )
+    }
+
     if (showDeleteAllDialog) {
         ConfirmDialog(
-            title = "Delete All Personal Data?",
-            message = "This permanently deletes your profile, subjects, timetable, notes, flashcards, quizzes, grades, attendance, habits, and locally imported documents from this device.",
+            title = "Delete All Personal Data & Account?",
+            message = "This permanently deletes your Student Account & Profile, subjects, timetable, notes, flashcards, quizzes, grades, attendance, habits, preferences, and locally imported documents from this device.",
             confirmLabel = "Delete Everything",
             isDestructive = true,
             onConfirm = {
                 viewModel.deleteAllPersonalData()
+                storageUsage = viewModel.backupManager.calculateStorageUsageBytes()
                 showDeleteAllDialog = false
             },
             onDismiss = { showDeleteAllDialog = false }
