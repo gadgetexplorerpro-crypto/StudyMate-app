@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Delete Personal Data – StudyMate</title>
+  <title>Delete Personal Data – StudyMate (com.studymate.qpxvrm)</title>
   <style>
     :root {
       --bg: #f8f9fc;
@@ -23,14 +23,8 @@
       color: var(--text);
       line-height: 1.65;
     }
-    .container { max-width: 800px; margin: 36px auto; padding: 0 20px 48px; }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      font-size: 14px;
-    }
+    .container { max-width: 820px; margin: 36px auto; padding: 0 20px 48px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; font-size: 14px; }
     nav a { color: var(--primary); text-decoration: none; font-weight: 600; }
     article {
       background: var(--surface);
@@ -49,10 +43,31 @@
       margin-bottom: 10px;
     }
     h1 { margin: 0 0 8px; font-size: 28px; }
-    .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .meta {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
     h2 { margin-top: 26px; margin-bottom: 8px; font-size: 19px; color: var(--primary); }
     p, li { color: var(--text); font-size: 15px; }
     ol, ul { padding-left: 22px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--primary);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
     a { color: var(--primary); }
   </style>
 </head>
@@ -66,37 +81,57 @@
     </nav>
 
     <article>
-      <div class="badge">Personal Data Deletion Guide</div>
-      <h1>Delete Personal Data</h1>
+      <div class="badge">Google Play Personal Data Deletion Policy</div>
+      <h1>Delete Personal Data – StudyMate</h1>
       <div class="meta">
-        Application: <strong>StudyMate – Student Planner &amp; Study Organizer</strong><br />
-        Package Name: <code>com.studymate.qpxvrm</code> &bull; Retention Period: <strong>0 Days (Immediate Deletion)</strong>
+        <strong>App Name:</strong> StudyMate – Student Planner &amp; Study Organizer<br />
+        <strong>Package Name:</strong> <code>com.studymate.qpxvrm</code><br />
+        <strong>Developer Contact:</strong> <a href="mailto:gadgetexplorerpro@gmail.com">gadgetexplorerpro@gmail.com</a><br />
+        <strong>Data Retention After Deletion:</strong> 0 Days (Immediate Deletion)
       </div>
 
-      <p>Because StudyMate is an offline-first application, all your personal and academic records are stored strictly on your Android device. You can delete individual items, clear only your academic records, or wipe all personal data at any time.</p>
+      <p>Users of <strong>StudyMate – Student Planner &amp; Study Organizer</strong> can delete individual records or clear all academic data <strong>without deleting their Student Account &amp; Profile</strong>, or choose to erase all data completely.</p>
 
-      <h2>Option 1: Delete Individual Items</h2>
-      <p>Open any module inside StudyMate (Subjects, Timetable, Homework, Notes, Exams, Flashcards, Quizzes, Attendance, Grades, Documents, or Study Habits) and tap the <strong>Delete</strong> icon on any record to remove it permanently.</p>
+      <h2>Option 1: Delete Individual Academic Records (Keep Account)</h2>
+      <p>Open any section in StudyMate—Subjects, Timetable, Homework, Notes, Exams, Flashcards, Quizzes, Attendance, Grades, Documents, or Study Habits—and tap the <strong>Delete</strong> icon on any item to remove it immediately.</p>
 
-      <h2>Option 2: Clear Academic Data Only (Keep Your Profile)</h2>
+      <h2>Option 2: Clear All Academic Data (Keep Student Profile)</h2>
       <ol>
-        <li>Open <strong>StudyMate</strong> and go to <strong>Profile &rarr; Settings &amp; Privacy</strong>.</li>
+        <li>Open <strong>StudyMate</strong> and tap the <strong>Profile</strong> tab.</li>
+        <li>Tap <strong>Settings &amp; Privacy</strong>.</li>
         <li>Under <strong>Storage, Account &amp; Data Deletion</strong>, tap <strong>Clear Academic Data Only (Keep Profile)</strong>.</li>
-        <li>Confirm the prompt. All subjects, timetables, homework, notes, exams, flashcards, quizzes, attendance logs, grades, habits, study sessions, and imported files are immediately deleted while preserving your Student Account &amp; Profile.</li>
+        <li>Confirm the dialog. All academic tables and imported documents are erased immediately while keeping your Student Account &amp; Profile intact.</li>
       </ol>
 
-      <h2>Option 3: Delete All Personal Data &amp; Account</h2>
-      <ol>
-        <li>Open <strong>StudyMate</strong> and go to <strong>Profile &rarr; Settings &amp; Privacy</strong>.</li>
-        <li>Tap <strong>Delete All Personal Data &amp; Account</strong> and confirm the dialog.</li>
-        <li>All SQLite (Room) database tables, DataStore preferences, scheduled reminders, imported PDFs/images, and caches are permanently erased immediately with <strong>0 days retention</strong>.</li>
-      </ol>
+      <h2>Option 3: Erase All Personal Data &amp; Account</h2>
+      <p>To erase both your Student Account &amp; Profile and all academic data, go to <strong>Profile &rarr; Settings &amp; Privacy &rarr; Delete All Personal Data &amp; Account</strong>, or clear app storage in <strong>Android Settings &rarr; Apps &rarr; StudyMate &rarr; Storage &amp; cache &rarr; Clear storage</strong>. See also our <a href="./delete-account.html">Delete Account Policy</a>.</p>
 
-      <h2>Option 4: Clear Data via Android Settings</h2>
-      <p>You can also erase all StudyMate data without opening the app by navigating to <strong>Android Settings &rarr; Apps &rarr; StudyMate &rarr; Storage &amp; cache &rarr; Clear storage</strong>, or by uninstalling StudyMate.</p>
+      <h2>Summary of Deleted vs. Kept Data</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Deletion Method</th>
+            <th>Data Deleted Immediately (0 Days Retention)</th>
+            <th>Data Kept</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Clear Academic Data Only</strong></td>
+            <td>Subjects, Timetables, Homework, Notes, Exams, Flashcards, Quizzes, Attendance, Grades, Habits, Study Sessions, Imported PDFs/Documents</td>
+            <td>Student Account &amp; Profile, Theme/App Settings</td>
+          </tr>
+          <tr>
+            <td><strong>Delete All Personal Data &amp; Account</strong></td>
+            <td>All academic records, Student Profile, Google Sign-In local identity, App Preferences, Scheduled Reminders, Imported Files</td>
+            <td>None on developer servers (Google Play billing history remains governed by Google Play)</td>
+          </tr>
+        </tbody>
+      </table>
 
-      <h2>Support &amp; Data Inquiries</h2>
-      <p>If you have any questions about deleting your data from StudyMate, please email <a href="mailto:gadgetexplorerpro@gmail.com?subject=StudyMate%20Personal%20Data%20Deletion%20Request">gadgetexplorerpro@gmail.com</a>.</p>
+      <h2>Need Assistance With Data Deletion?</h2>
+      <p>Because StudyMate stores your academic data strictly on your device, the developer does not hold server-side copies of your records. For support or written confirmation, email us:</p>
+      <a class="btn" href="mailto:gadgetexplorerpro@gmail.com?subject=Data%20Deletion%20Request%20-%20StudyMate%20(com.studymate.qpxvrm)&body=Hello%20StudyMate%20Developer%2C%0A%0AI%20have%20a%20personal%20data%20deletion%20request%20for%20StudyMate.%0A">Contact Developer for Data Deletion</a>
     </article>
   </main>
 </body>

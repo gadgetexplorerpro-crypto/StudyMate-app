@@ -29,6 +29,8 @@ jobs:
           cp .nojekyll index.html privacy-policy.html terms-and-conditions.html delete-account.html delete-data.html _site/
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

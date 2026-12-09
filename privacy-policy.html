@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy – StudyMate</title>
+  <title>Privacy Policy – StudyMate (com.studymate.qpxvrm)</title>
   <style>
     :root {
       --bg: #f8f9fc;
@@ -22,19 +22,9 @@
       color: var(--text);
       line-height: 1.65;
     }
-    .container { max-width: 800px; margin: 36px auto; padding: 0 20px 48px; }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      font-size: 14px;
-    }
-    nav a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .container { max-width: 820px; margin: 36px auto; padding: 0 20px 48px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; font-size: 14px; }
+    nav a { color: var(--primary); text-decoration: none; font-weight: 600; }
     article {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -52,10 +42,21 @@
       margin-bottom: 10px;
     }
     h1 { margin: 0 0 8px; font-size: 28px; }
-    .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .meta {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
     h2 { margin-top: 26px; margin-bottom: 8px; font-size: 19px; color: var(--primary); }
     p, li { color: var(--text); font-size: 15px; }
     ul { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; color: var(--text); }
     a { color: var(--primary); }
   </style>
 </head>
@@ -69,49 +70,83 @@
     </nav>
 
     <article>
-      <div class="badge">Offline-First Privacy Protection</div>
+      <div class="badge">Google Play Compliant Privacy Policy</div>
       <h1>Privacy Policy</h1>
       <div class="meta">
-        Application: <strong>StudyMate – Student Planner &amp; Study Organizer</strong><br />
-        Package Name: <code>com.studymate.qpxvrm</code> &bull; Effective Date: December 2026
+        <strong>App Name:</strong> StudyMate – Student Planner &amp; Study Organizer<br />
+        <strong>Package Name:</strong> <code>com.studymate.qpxvrm</code><br />
+        <strong>Developer Contact:</strong> <a href="mailto:gadgetexplorerpro@gmail.com">gadgetexplorerpro@gmail.com</a><br />
+        <strong>Effective Date:</strong> December 2026
       </div>
 
-      <p>StudyMate is built as an offline-first student productivity and academic organizer. Your privacy is fundamental to how the application works.</p>
+      <p>This Privacy Policy explains how <strong>StudyMate – Student Planner &amp; Study Organizer</strong> ("StudyMate", "we", "our", or "the App") handles user information. StudyMate is designed as an offline-first student productivity app that keeps your academic records private on your Android device.</p>
 
-      <h2>1. Information Stored Locally on Your Device</h2>
-      <p>All core academic and personal records you create in StudyMate are stored locally on your Android device inside the application's private SQLite (Room) database and Jetpack DataStore preferences. This includes:</p>
+      <h2>1. Data We Access, Collect, and Store</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Details</th>
+            <th>Where It Is Stored</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Student Profile &amp; Academic Records</strong></td>
+            <td>Name, optional profile photo URI, school/university name, education level, semester, subjects, timetables, homework, notes, exams, flashcards, quizzes, study sessions, attendance, grades, habits, and imported study documents.</td>
+            <td>Locally on your Android device only (private Room SQLite database &amp; Jetpack DataStore).</td>
+            <td>Core app functionality (offline planning, study organization, progress tracking, and local JSON backup/export).</td>
+          </tr>
+          <tr>
+            <td><strong>Google Sign-In Identity (Optional)</strong></td>
+            <td>Google display name, email address, and profile photo URL when you choose to sign in with Google via Android Jetpack Credential Manager.</td>
+            <td>Locally on your device to authenticate and populate your Student Profile.</td>
+            <td>Optional sign-in and account personalization. You may use an Offline Student Account instead.</td>
+          </tr>
+          <tr>
+            <td><strong>Purchase &amp; Subscription Status</strong></td>
+            <td>Entitlement status for optional StudyMate Pro plans (Monthly, Yearly, Lifetime) verified via Google Play Billing Library v8.0.0.</td>
+            <td>Managed by Google Play; local entitlement cache stored on device.</td>
+            <td>Unlocking and restoring StudyMate Pro features.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>We do not collect, sell, rent, or transmit your academic notes, subjects, grades, or personal files to external developer servers, and StudyMate contains no third-party advertising SDKs.</strong></p>
+
+      <h2>2. Third-Party Services &amp; SDKs</h2>
+      <p>StudyMate uses only standard Google Android services when invoked by you:</p>
       <ul>
-        <li>Student profile details (name, optional profile picture reference, school or university name, education level, semester, academic year, and study goals).</li>
-        <li>Subjects, class timetables, homework assignments, study notes, and examination schedules.</li>
-        <li>Flashcard decks, quizzes, study timer sessions, daily tasks, and study habit records.</li>
-        <li>Attendance records, grade calculations, and locally imported PDFs or study documents.</li>
+        <li><strong>Google Sign-In (Android Jetpack Credential Manager):</strong> Used only if you tap "Continue with Google" to authenticate your profile. Subject to <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+        <li><strong>Google Play Billing (Library v8.0.0):</strong> Processes optional StudyMate Pro purchases and subscriptions. We never access or store your credit card, bank account, or payment instrument details.</li>
       </ul>
-      <p>We do not operate external cloud servers that collect, sell, rent, or harvest your academic records.</p>
 
-      <h2>2. Google Sign-In &amp; Authentication</h2>
-      <p>If you choose to sign in using Google Sign-In (via Android Jetpack Credential Manager), StudyMate receives only your basic Google identity information (display name, email address, and profile photo URL) to authenticate and populate your local Student Profile on your device. You may also use StudyMate completely offline with an Offline Student Account, and you can sign out or unlink your Google account at any time under <strong>Profile &rarr; Settings &amp; Privacy</strong>.</p>
-
-      <h2>3. Device Permissions Used</h2>
+      <h2>3. Android Device Permissions</h2>
       <ul>
-        <li><strong>Notifications (POST_NOTIFICATIONS):</strong> Used solely to deliver local scheduled reminders for classes, homework deadlines, upcoming exams, study habits, and Pomodoro timer alerts.</li>
-        <li><strong>Vibration (VIBRATE):</strong> Used for study timer completion alerts.</li>
-        <li><strong>Android Photo Picker &amp; Document Picker (SAF):</strong> Used to select a profile photo or import study documents into private app storage without requesting broad device storage permissions.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used strictly to show local scheduled reminders for classes, homework deadlines, exams, study habits, and Pomodoro timer alerts.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>):</strong> Used for study timer completion alerts.</li>
+        <li><strong>Android Photo Picker &amp; System Document Picker (SAF):</strong> Used so you can select a profile photo or import PDFs/study files into private app storage without broad storage permissions.</li>
       </ul>
 
-      <h2>4. Subscriptions &amp; Google Play Billing</h2>
-      <p>Optional upgrades to <strong>StudyMate Pro</strong> are processed directly by Google Play Billing (Library v8.0.0). We do not receive, process, or store your credit card numbers, bank details, or payment instruments.</p>
+      <h2>4. Data Security</h2>
+      <p>Your academic database and preferences are stored inside Android's private application sandbox, inaccessible to other apps on non-rooted devices. Any communication with Google Sign-In or Google Play Billing is encrypted in transit using HTTPS/TLS.</p>
 
-      <h2>5. Account &amp; Data Deletion</h2>
-      <p>You retain complete ownership and control over your data at all times. You can delete individual items, delete your Student Account &amp; Profile, clear academic data only, or permanently erase all personal data directly inside the app with <strong>0 days retention</strong>. For full instructions, see our <a href="./delete-account.html">Delete Account</a> and <a href="./delete-data.html">Delete Personal Data</a> pages.</p>
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>Your data remains on your device only as long as you choose to keep it. When you delete records, clear academic data, delete your Student Account &amp; Profile, or uninstall StudyMate, the data is erased immediately with a <strong>0-day retention period</strong>.</p>
+      <ul>
+        <li>To delete your account and all associated data, see our <a href="./delete-account.html">Delete Account Policy</a>.</li>
+        <li>To delete specific or academic data without deleting your profile, see our <a href="./delete-data.html">Delete Personal Data Policy</a>.</li>
+      </ul>
 
       <h2>6. Children's Privacy</h2>
-      <p>StudyMate is suitable for students of all ages. Because academic records remain strictly on the user's device and we do not collect personal data on external servers or serve targeted third-party advertisements, student data remains private to the device owner.</p>
+      <p>StudyMate is designed for learners of all ages. Because we do not operate external servers that collect personal data from students and do not display personalized ads, student academic data stays under the direct control of the device owner.</p>
 
-      <h2>7. Changes to This Policy</h2>
-      <p>We may update this Privacy Policy periodically to reflect improvements to the app or legal requirements. Updates will be posted on this page with a revised effective date.</p>
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time. Any updates will be published at this URL with an updated Effective Date.</p>
 
-      <h2>8. Contact Us</h2>
-      <p>If you have any questions about this Privacy Policy, please contact the developer at <a href="mailto:gadgetexplorerpro@gmail.com">gadgetexplorerpro@gmail.com</a>.</p>
+      <h2>8. Contact the Developer</h2>
+      <p>If you have any questions or privacy requests regarding StudyMate (<code>com.studymate.qpxvrm</code>), contact us at:<br />
+      <strong>Email:</strong> <a href="mailto:gadgetexplorerpro@gmail.com">gadgetexplorerpro@gmail.com</a></p>
     </article>
   </main>
 </body>
