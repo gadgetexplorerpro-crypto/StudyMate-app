@@ -756,6 +756,12 @@ fun DeleteAccountPolicyScreen(
             }
             item {
                 LegalSectionCard(
+                    title = "What Data Is Deleted vs. Retained",
+                    body = "• Permanently Deleted (0 days retention): Student Account & Profile, Google Sign-In local identity (name, email, photo URI), and—when choosing Delete All Personal Data & Account—all subjects, timetables, homework, notes, exams, flashcards, quizzes, grades, attendance, habits, study sessions, and imported files.\n• Retained by Google Play: Purchase/subscription receipts are managed solely by Google Play per Google Play billing and tax policies (not stored on developer servers).\n• Active Subscriptions: Deleting your account does not cancel an active Google Play subscription. Cancel subscriptions in Google Play Store -> Payments & subscriptions -> Subscriptions."
+                )
+            }
+            item {
+                LegalSectionCard(
                     title = "Deleting Your Account Without Opening the App",
                     body = "Because StudyMate stores your profile and academic data locally on your device, uninstalling StudyMate or clearing storage in Android Settings -> Apps -> StudyMate -> Storage & cache -> Clear storage permanently deletes 100% of your account and data. For written support, email gadgetexplorerpro@gmail.com."
                 )
@@ -827,6 +833,12 @@ fun DeleteDataPolicyScreen(
                 LegalSectionCard(
                     title = "Option 2: Complete Personal Data Deletion",
                     body = "Go to Profile -> Settings & Privacy -> 'Delete All Personal Data & Account' and confirm the dialog. All SQLite (Room) database tables, DataStore preferences, scheduled reminders, imported PDFs/images, and temporary caches are immediately erased with 0 days retention."
+                )
+            }
+            item {
+                LegalSectionCard(
+                    title = "Data Deleted vs. Kept Summary",
+                    body = "• Clear Academic Data Only: Immediately deletes all subjects, timetables, homework, notes, exams, flashcards, quizzes, attendance, grades, habits, study sessions, and imported files (0 days retention). Keeps your Student Profile and theme settings.\n• Delete All Personal Data & Account: Immediately erases 100% of local data including your Student Profile and Google Sign-In local identity (0 days retention). For inquiries, email gadgetexplorerpro@gmail.com."
                 )
             }
             if (viewModel != null) {
