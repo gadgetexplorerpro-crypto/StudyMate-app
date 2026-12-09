@@ -2,17 +2,19 @@
 
 **Plan Better. Study Smarter. Achieve More.**
 
-StudyMate is an all-in-one offline student planner and study organizer for Android built with Kotlin, Jetpack Compose, Material 3, Room Database, DataStore, WorkManager, and Google Play Billing v8.0.0.
+StudyMate is an offline-first student planner and study organizer for Android built with Kotlin, Jetpack Compose, Material 3, Room Database, DataStore, WorkManager, Jetpack Credential Manager (Google Sign-In), and Google Play Billing v8.0.0.
 
-## Official Legal & Google Play Compliance Links
+## Official Legal URLs (One Canonical Page Each)
 
-When hosting this repository with **GitHub Pages** (enabled from either `/` root or `/docs`), the following URLs are live and ready for Google Play Console:
+After pushing this repository to a **public** GitHub repository and enabling **Settings → Pages** (`Source: Deploy from a branch` → `main` / `(root)`, **or** `Source: GitHub Actions`), your 4 exact live URLs are:
 
-- **Privacy Policy:**
-  - `privacy-policy.html` / `privacy.html` / `privacy/` / [PRIVACY_POLICY.md](./PRIVACY_POLICY.md)
-- **Terms & Conditions:**
-  - `terms-and-conditions.html` / `terms.html` / `terms/` / [TERMS_AND_CONDITIONS.md](./TERMS_AND_CONDITIONS.md)
-- **Delete Account Instructions:**
-  - `delete-account.html` / `account-deletion.html` / `delete-account/` / [DELETE_ACCOUNT.md](./DELETE_ACCOUNT.md)
-- **Delete Personal Data Instructions:**
-  - `delete-data.html` / `data-deletion.html` / `delete-data/` / [DELETE_DATA.md](./DELETE_DATA.md)
+1. **Privacy Policy:**
+   `https://<YOUR-GITHUB-USERNAME>.github.io/<YOUR-REPO-NAME>/privacy-policy.html`
+2. **Terms & Conditions:**
+   `https://<YOUR-GITHUB-USERNAME>.github.io/<YOUR-REPO-NAME>/terms-and-conditions.html`
+3. **Delete Account:**
+   `https://<YOUR-GITHUB-USERNAME>.github.io/<YOUR-REPO-NAME>/delete-account.html`
+4. **Delete Personal Data:**
+   `https://<YOUR-GITHUB-USERNAME>.github.io/<YOUR-REPO-NAME>/delete-data.html`
+
+> **Why GitHub Pages shows 404 before setup:** GitHub Pages returns `404` until (1) you push the latest code to GitHub, (2) the repository visibility is set to **Public** (required on free GitHub plans), and (3) **Settings → Pages** is turned on and shows `"Your site is live at https://<username>.github.io/<repo>/"`.
